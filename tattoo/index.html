@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chris Geddis — Tattoo Portfolio | Illustrative Blackwork &amp; Stipple</title>
+  <meta name="description" content="Working tattoo portfolio of Chris Geddis (@mourning_ink_) — Illustrative blackwork, woodcut/engraving aesthetics, fine linework, and stipple shading." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0b0b0c;
+      --bg-surface: #131316;
+      --bg-elevated: #1a1a1e;
+      --border-subtle: #28282e;
+      --text-primary: #f3efe6;
+      --text-muted: #a39e93;
+      --accent-gold: #c7a96b;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .gallery-card img {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+    .gallery-card:hover img {
+      transform: scale(1.03);
+    }
+    .filter-btn.active {
+      background-color: #f3efe6;
+      color: #0b0b0c;
+      border-color: #f3efe6;
+    }
+    .stage-btn.active {
+      background-color: var(--accent-gold);
+      color: #0b0b0c;
+      border-color: var(--accent-gold);
+    }
+    /* Custom scrollbar for dark theme */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0b0c; }
+    ::-webkit-scrollbar-thumb { background: #2d2d34; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #44444f; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#c7a96b]/30 selection:text-[#f3efe6]">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 border-b border-[#28282e] bg-[#0b0b0c]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#top" class="flex items-center gap-3 group shrink-0 whitespace-nowrap">
+        <span class="font-display text-2xl font-semibold tracking-wide text-[#f3efe6] group-hover:text-[#c7a96b] transition-colors">
+          CHRIS GEDDIS
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs uppercase tracking-[0.14em] text-[#a39e93] whitespace-nowrap">
+        <a href="#tattoos" class="hover:text-[#f3efe6] transition-colors">Tattoos</a>
+        <a href="#process" class="hover:text-[#f3efe6] transition-colors">Healed &amp; Process</a>
+        <a href="#about" class="hover:text-[#f3efe6] transition-colors">Artist &amp; Safety</a>
+        <a href="https://christophergeddis.github.io" target="_blank" rel="noopener noreferrer" class="text-[#c7a96b] hover:text-[#e0c68c] transition-colors">Fine Art Site ↗</a>
+        <a href="#contact" class="rounded border border-[#c7a96b] px-3.5 py-1.5 text-[#c7a96b] hover:bg-[#c7a96b] hover:text-[#0b0b0c] transition-colors">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation" class="lg:hidden rounded border border-[#28282e] p-2 text-[#f3efe6] hover:border-[#c7a96b]">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#28282e] bg-[#131316] px-4 py-4">
+      <div class="flex flex-col gap-3 text-sm uppercase tracking-[0.14em] text-[#a39e93]">
+        <a href="#tattoos" class="mobile-nav-link py-1.5 hover:text-[#f3efe6]">Tattoos</a>
+        <a href="#process" class="mobile-nav-link py-1.5 hover:text-[#f3efe6]">Healed &amp; Process</a>
+        <a href="#about" class="mobile-nav-link py-1.5 hover:text-[#f3efe6]">Artist &amp; Safety</a>
+        <a href="https://christophergeddis.github.io" target="_blank" rel="noopener noreferrer" class="py-1.5 text-[#c7a96b]">Fine Art Portfolio ↗</a>
+        <a href="#contact" class="mobile-nav-link mt-1 rounded border border-[#c7a96b] py-2 text-center text-[#c7a96b]">Contact / Shop Inquiries</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home-view">
+  <!-- Hero Section -->
+  <section id="top" class="relative border-b border-[#28282e] bg-[#0b0b0c]">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-12 md:items-center md:py-16">
+      <div class="md:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-[#c7a96b]/40 bg-[#c7a96b]/10 px-3.5 py-1 text-xs font-medium uppercase tracking-[0.16em] text-[#c7a96b]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#c7a96b]"></span>
+          Seeking Resident Artist Position
+        </div>
+        <div>
+          <h1 class="font-display text-4xl font-semibold tracking-tight text-[#f3efe6] sm:text-5xl lg:text-6xl">
+            Chris Geddis
+          </h1>
+          <p class="mt-2 text-sm uppercase tracking-[0.25em] text-[#a39e93]">
+            Tattoo &nbsp;|&nbsp; Illustration
+          </p>
+        </div>
+        <p class="max-w-xl text-base leading-relaxed text-[#cfc9be]">
+          High-contrast illustrative blackwork, woodcut &amp; engraving aesthetics, fine linework, and textured stipple shading. Four years of private studio practice paired with formal anatomical training and current OSHA Bloodborne Pathogens certification.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#tattoos" class="rounded bg-[#f3efe6] px-5 py-2.5 text-sm font-medium text-[#0b0b0c] hover:bg-[#c7a96b] transition-colors">
+            View Tattoo Portfolio
+          </a>
+          <a href="#contact" class="rounded border border-[#28282e] bg-[#131316] px-5 py-2.5 text-sm font-medium text-[#f3efe6] hover:border-[#c7a96b] transition-colors">
+            Shop &amp; Studio Inquiries
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-6">
+        <div class="overflow-hidden rounded-lg border border-[#28282e] bg-[#131316] shadow-2xl">
+          <img src="assets/hero_tattooing.jpg" alt="Chris Geddis tattooing in studio" class="w-full h-auto object-cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tattoo Portfolio Galleries -->
+  <section id="tattoos" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18">
+    <div>
+      <p class="text-xs uppercase tracking-[0.2em] text-[#c7a96b]">Curated Collections</p>
+      <h2 class="font-display mt-1 text-3xl font-semibold text-[#f3efe6] sm:text-4xl">
+        Tattoo Galleries
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#a39e93]">
+        Select a collection to open its dedicated gallery page.
+      </p>
+    </div>
+
+    <!-- Clickable Gallery Collection Cards -->
+    <div id="gallery-collections" class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- Healed & Process Case Studies -->
+  <section id="process" class="border-y border-[#28282e] bg-[#131316]">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18">
+      <div class="max-w-2xl">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#c7a96b]">Stencil to Healed Skin</p>
+        <h2 class="font-display mt-1 text-3xl font-semibold text-[#f3efe6] sm:text-4xl">
+          Process &amp; Healed Work
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-[#a39e93]">
+          Step-by-step documentation showing anatomical stencil placement, cover-up integration, single-session saturation on sensitive tissue, and long-term healed results.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-8 lg:grid-cols-2">
+        <!-- Case Study 1: Bull Moose Chest Piece -->
+        <div class="rounded-lg border border-[#28282e] bg-[#0b0b0c] p-5 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display text-2xl font-semibold text-[#f3efe6]">Bull Moose Chest Piece</h3>
+              <p class="text-xs text-[#a39e93]">Full chest placement &bull; Clavicle cover-up &bull; 8 months healed</p>
+            </div>
+            <div class="flex gap-1.5" data-case="moose">
+              <button type="button" data-stage="0" class="stage-btn active rounded border border-[#28282e] px-2.5 py-1 text-xs font-medium text-[#a39e93] transition-colors">Healed (8 mo)</button>
+              <button type="button" data-stage="1" class="stage-btn rounded border border-[#28282e] px-2.5 py-1 text-xs font-medium text-[#a39e93] transition-colors">Fresh</button>
+              <button type="button" data-stage="2" class="stage-btn rounded border border-[#28282e] px-2.5 py-1 text-xs font-medium text-[#a39e93] transition-colors">Stencil</button>
+            </div>
+          </div>
+          <div class="mt-4 overflow-hidden rounded border border-[#28282e] bg-[#131316] aspect-[4/3] cursor-pointer" onclick="openCaseLightbox('moose')">
+            <img id="moose-img" src="assets/moose_healed.jpg" alt="Bull Moose Chest Piece" class="h-full w-full object-contain" />
+          </div>
+          <p id="moose-caption" class="mt-3 text-sm text-[#cfc9be]">
+            <strong class="text-[#f3efe6]">Fully healed at eight months:</strong> Even tone retention and stippled fur texture across the chest, integrating a small cover-up on the right clavicle.
+          </p>
+        </div>
+
+        <!-- Case Study 2: Datura & Crescent Moon -->
+        <div class="rounded-lg border border-[#28282e] bg-[#0b0b0c] p-5 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display text-2xl font-semibold text-[#f3efe6]">Datura &amp; Crescent Moon</h3>
+              <p class="text-xs text-[#a39e93]">Sternum &amp; clavicle &bull; Single session, 2.5 hours</p>
+            </div>
+            <div class="flex gap-1.5" data-case="datura">
+              <button type="button" data-stage="0" class="stage-btn active rounded border border-[#28282e] px-2.5 py-1 text-xs font-medium text-[#a39e93] transition-colors">Finished</button>
+              <button type="button" data-stage="1" class="stage-btn rounded border border-[#28282e] px-2.5 py-1 text-xs font-medium text-[#a39e93] transition-colors">Detail</button>
+              <button type="button" data-stage="2" class="stage-btn rounded border border-[#28282e] px-2.5 py-1 text-xs font-medium text-[#a39e93] transition-colors">Stencil</button>
+            </div>
+          </div>
+          <div class="mt-4 overflow-hidden rounded border border-[#28282e] bg-[#131316] aspect-[4/3] cursor-pointer" onclick="openCaseLightbox('datura')">
+            <img id="datura-img" src="assets/datura_finished.jpg" alt="Datura and Crescent Moon tattoo" class="h-full w-full object-contain" />
+          </div>
+          <p id="datura-caption" class="mt-3 text-sm text-[#cfc9be]">
+            <strong class="text-[#f3efe6]">Completed piece:</strong> Symmetrical sternum and clavicle placement with solid black saturation and delicate stipple shading across sensitive tissue.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Artist Statement & Safety Credentials -->
+  <section id="about" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-7 space-y-5">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-[#c7a96b]">Background &amp; Approach</p>
+          <h2 class="font-display mt-1 text-3xl font-semibold text-[#f3efe6] sm:text-4xl">
+            Artist Statement
+          </h2>
+        </div>
+
+        <div class="space-y-4 text-sm leading-relaxed text-[#cfc9be] sm:text-base">
+          <p>
+            After graduating from a performing arts high school in 2003, I spent considerable time exploring fine art, illustration, sculpture, anatomical studies, and custom fabrication. Eventually shifting to work professionally in my private art studio, I have created a style that is a blend of high-contrast illustrative blackwork, woodcut/engraving aesthetics, fine line detailing, and stipple shading.
+          </p>
+          <p>
+            Collaboration with clients is central to my work and mandatory for translating ideas into cohesive, personal designs that will age well; memorial tattoos being a personal favorite of mine to work on.
+          </p>
+          <p>
+            Recently, I spent three years working in a funeral home and performing embalmings while studying Mortuary Science. This gave me a grounded understanding of human anatomy, tissue behavior, skin integrity, and placement. That experience also reinforced strict discipline around health and safety; I maintain current OSHA Bloodborne Pathogens certification, Hepatitis B immunization, and rigorous sanitation and cross-contamination prevention protocols.
+          </p>
+          <p class="border-l-2 border-[#c7a96b] pl-4 text-[#f3efe6]">
+            I am currently seeking a resident artist position where I can transition from solo practice into a collaborative studio environment with hopes to expand my experience with walk-in clientele, refine shop specific skills, and contribute alongside of and within a community of other motivated artists.
+          </p>
+        </div>
+      </div>
+
+      <!-- Certificate Card -->
+      <div class="lg:col-span-5">
+        <div class="rounded-lg border border-[#28282e] bg-[#131316] p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-[0.18em] text-[#c7a96b]">Verified Safety Credential</span>
+            <span class="rounded bg-[#c7a96b]/15 px-2 py-0.5 text-[11px] font-medium text-[#c7a96b]">29 CFR 1910.1030</span>
+          </div>
+          <h3 class="font-display mt-2 text-2xl font-semibold text-[#f3efe6]">
+            OSHA Bloodborne Pathogen Training
+          </h3>
+          <p class="mt-1 text-xs text-[#a39e93]">
+            Completed Oct 28, 2026 &bull; 2.5 Hours &bull; Stampwell Open University
+          </p>
+
+          <div class="mt-4 overflow-hidden rounded border border-[#28282e] bg-white cursor-pointer group" onclick="openSingleLightbox('assets/cert_bloodborne.png', 'OSHA Bloodborne Pathogen Certificate (29 CFR 1910.1030)', 'Completed October 28, 2026 via Stampwell Open University. Credential ID: 722de48f-548b-461d-8e08-c9c8049d60bc (Verify at stampwell.co).')">
+            <img src="assets/cert_bloodborne.png" alt="Stampwell Bloodborne Pathogen Certificate for Christopher Geddis" class="w-full h-auto group-hover:opacity-95 transition-opacity" />
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#a39e93]">
+            <span>ID: <code class="text-[#cfc9be]">722de48f-548b-461d-8e08-c9c8049d60bc</code></span>
+            <span>Hepatitis B Immunized</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Contact & Shop Inquiry Footer -->
+  <footer id="contact" class="border-t border-[#28282e] bg-[#0b0b0c]">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <div class="grid gap-8 md:grid-cols-12 md:items-center">
+        <div class="md:col-span-7 space-y-4">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#c7a96b]">Shop &amp; Studio Inquiries</p>
+          <h2 class="font-display text-3xl font-semibold text-[#f3efe6] sm:text-4xl">
+            Let's Talk
+          </h2>
+          <p class="max-w-xl text-sm leading-relaxed text-[#a39e93]">
+            Available for consultations, scheduled tattoo appointments, and guest or resident artist opportunities. Reach out directly by email, text message, or Instagram.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="mailto:c.geddis@outlook.com?subject=Tattoo%20Portfolio%20%2F%20Resident%20Artist%20Inquiry" class="rounded bg-[#f3efe6] px-5 py-2.5 text-sm font-medium text-[#0b0b0c] hover:bg-[#c7a96b] transition-colors">
+              Email: c.geddis@outlook.com
+            </a>
+            <a href="tel:+19287012542" class="rounded border border-[#28282e] bg-[#131316] px-5 py-2.5 text-sm font-medium text-[#f3efe6] hover:border-[#c7a96b] transition-colors">
+              Call / Text: (928) 701-2542
+            </a>
+            <button id="copy-email-btn" type="button" class="rounded border border-[#28282e] px-4 py-2.5 text-sm text-[#a39e93] hover:border-[#c7a96b] hover:text-[#f3efe6] transition-colors">
+              Copy Email
+            </button>
+          </div>
+          <p id="copy-toast" class="hidden text-xs text-[#c7a96b]">Email copied to clipboard.</p>
+        </div>
+
+        <div class="md:col-span-5">
+          <div class="rounded-lg border border-[#28282e] bg-[#131316] p-5 space-y-3 text-sm">
+            <div class="flex items-center justify-between border-b border-[#28282e] pb-2.5">
+              <span class="text-[#a39e93]">Instagram</span>
+              <a href="https://instagram.com/mourning_ink_" target="_blank" rel="noopener noreferrer" class="font-medium text-[#f3efe6] hover:text-[#c7a96b]">@mourning_ink_ ↗</a>
+            </div>
+            <div class="flex items-center justify-between border-b border-[#28282e] pb-2.5">
+              <span class="text-[#a39e93]">Fine Art Portfolio</span>
+              <a href="https://christophergeddis.github.io" target="_blank" rel="noopener noreferrer" class="font-medium text-[#f3efe6] hover:text-[#c7a96b]">christophergeddis.github.io ↗</a>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[#a39e93]">Phone</span>
+              <span class="font-medium text-[#f3efe6]">(928) 701-2542</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 border-t border-[#28282e] pt-6 flex items-center justify-between gap-3 text-xs text-[#a39e93]">
+        <span>&copy; 2026 Chris Geddis &bull; Mourning Ink</span>
+      </div>
+    </div>
+  </footer>
+
+  </main>
+
+  <!-- Dedicated Gallery Page View (Hash-routed) -->
+  <section id="gallery-view" class="hidden min-h-screen bg-[#0b0b0c]">
+    <div class="border-b border-[#28282e] bg-[#131316]">
+      <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button id="back-to-home-btn" type="button" class="inline-flex items-center gap-2 rounded border border-[#28282e] bg-[#0b0b0c] px-3.5 py-2 text-xs font-medium uppercase tracking-wider text-[#f3efe6] hover:border-[#c7a96b] hover:text-[#c7a96b] transition-colors">
+            &larr; Back to Portfolio
+          </button>
+          <button id="open-gallery-slideshow" type="button" class="rounded border border-[#c7a96b] px-4 py-2 text-xs font-medium uppercase tracking-wider text-[#c7a96b] hover:bg-[#c7a96b] hover:text-[#0b0b0c] transition-colors">
+            Open Slideshow
+          </button>
+        </div>
+
+        <div class="mt-6">
+          <span id="active-gallery-kicker" class="text-xs uppercase tracking-[0.18em] text-[#c7a96b]"></span>
+          <h1 id="active-gallery-title" class="font-display mt-1 text-3xl font-semibold text-[#f3efe6] sm:text-5xl"></h1>
+          <p id="active-gallery-desc" class="mt-2 max-w-2xl text-sm leading-relaxed text-[#a39e93]"></p>
+        </div>
+
+        <!-- Quick Gallery Switcher -->
+        <div id="gallery-switcher" class="mt-6 flex flex-wrap gap-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <div id="tattoo-grid" class="columns-1 gap-5 sm:columns-2 lg:columns-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#28282e] pt-6">
+        <button id="gallery-bottom-back" type="button" class="rounded border border-[#28282e] bg-[#131316] px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-[#f3efe6] hover:border-[#c7a96b] transition-colors">
+          &larr; All Galleries &amp; Portfolio
+        </button>
+        <div class="flex gap-2">
+          <button id="prev-gallery-btn" type="button" class="rounded border border-[#28282e] bg-[#131316] px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-[#a39e93] hover:border-[#c7a96b] hover:text-[#f3efe6] transition-colors">
+            &larr; Previous Gallery
+          </button>
+          <button id="next-gallery-btn" type="button" class="rounded border border-[#c7a96b] px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-[#c7a96b] hover:bg-[#c7a96b] hover:text-[#0b0b0c] transition-colors">
+            Next Gallery &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/92 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <button id="lightbox-close" type="button" aria-label="Close lightbox" class="absolute right-4 top-4 rounded-full border border-[#28282e] bg-[#131316] p-2.5 text-[#f3efe6] hover:border-[#c7a96b]">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <button id="lightbox-prev" type="button" aria-label="Previous image" class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 rounded-full border border-[#28282e] bg-[#131316]/90 p-3 text-[#f3efe6] hover:border-[#c7a96b]">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <button id="lightbox-next" type="button" aria-label="Next image" class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 rounded-full border border-[#28282e] bg-[#131316]/90 p-3 text-[#f3efe6] hover:border-[#c7a96b]">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+
+    <div class="flex max-h-[90vh] max-w-4xl flex-col items-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto rounded border border-[#28282e] object-contain bg-[#131316]" />
+      <div class="mt-3 text-center max-w-2xl">
+        <h3 id="lightbox-title" class="font-display text-2xl font-semibold text-[#f3efe6]"></h3>
+        <p id="lightbox-desc" class="mt-1 text-sm text-[#a39e93]"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GALLERIES = [
+      {
+        id: "blackwork",
+        kicker: "Gallery 01 • 6 Pieces",
+        title: "Illustrative Blackwork & Stippling",
+        shortDesc: "Fine linework, textured stipple shading, and client adaptations.",
+        desc: "Custom fine-line designs, textured stippling, smooth gradient dotwork, and client-reference adaptations.",
+        cover: "assets/tattoo_rx_dagger_mask.jpg",
+        items: [
+          {
+            src: "assets/tattoo_rx_dagger_mask.jpg",
+            title: "Rx Dagger & Mask",
+            tag: "Blackwork & Stipple",
+            desc: "Custom fine-line design with textured stippling and smooth gradient dotwork."
+          },
+          {
+            src: "assets/tattoo_crt_skeleton.jpg",
+            title: "CRT Eye Skeleton",
+            tag: "Blackwork & Stipple",
+            desc: "Illustrative blackwork combining anatomical ribcage detail with stippled shading."
+          },
+          {
+            src: "assets/tattoo_raven_skull.jpg",
+            title: "Raven & Human Skull",
+            tag: "Blackwork & Stipple",
+            desc: "High-contrast stipple shading and fine feather/bone texture."
+          },
+          {
+            src: "assets/tattoo_jawbone_crystal.jpg",
+            title: "Bound Jawbone & Crystal",
+            tag: "Illustrative Adaptation",
+            desc: "Unique illustrative adaptation created from client references with woodcut linework."
+          },
+          {
+            src: "assets/tattoo_falling_figure.jpg",
+            title: "Falling Figure",
+            tag: "Illustrative Adaptation",
+            desc: "High-contrast figure study adapted for skin with crisp line weights and solid blacks."
+          },
+          {
+            src: "assets/tattoo_typewriter_wrap.jpg",
+            title: "Typewriter & Lamp Arm Wrap",
+            tag: "2 Months Healed",
+            desc: "Custom full-circumference arm wrap design shown two months healed."
+          }
+        ]
+      },
+      {
+        id: "oneoff",
+        kicker: "Gallery 02 • 4 Pieces",
+        title: "One-Off Custom & Lettering",
+        shortDesc: "Delicate linework, blacklettering, and woodcut aesthetics.",
+        desc: "Delicate linework, sharp blacklettering, and woodcut/engraving aesthetics tailored to placement.",
+        cover: "assets/tattoo_lily_vertebrae.jpg",
+        items: [
+          {
+            src: "assets/tattoo_lily_vertebrae.jpg",
+            title: "Lily & Vertebrae",
+            tag: "One-Off Custom",
+            desc: "Woodcut and engraving aesthetic combining botanical petals with anatomical vertebrae."
+          },
+          {
+            src: "assets/tattoo_wheel_of_fortune.jpg",
+            title: "The Wheel of Fortune",
+            tag: "One-Off Custom",
+            desc: "Delicate tarot card linework with lunar phase ring and fine stipple texture."
+          },
+          {
+            src: "assets/tattoo_botanical_scythe.jpg",
+            title: "Botanical Scythe",
+            tag: "One-Off Custom",
+            desc: "Clean fine-line botanical and blade composition contoured to body placement."
+          },
+          {
+            src: "assets/tattoo_xavier_lettering.jpg",
+            title: "Xavier — Blackletter",
+            tag: "Custom Lettering",
+            desc: "Sharp, defined gothic lettering with solid black fill."
+          }
+        ]
+      },
+      {
+        id: "singlesession",
+        kicker: "Gallery 03 • 3 Pieces",
+        title: "Single-Session & Memorial",
+        shortDesc: "Varied line weights, hatching, and personal memorial work.",
+        desc: "Single-session custom designs featuring varied line weights, intentional hatching, and memorial tributes.",
+        cover: "assets/tattoo_saguaro_rip.jpg",
+        items: [
+          {
+            src: "assets/tattoo_saguaro_rip.jpg",
+            title: "Saguaro & Tombstone",
+            tag: "Single Session Custom",
+            desc: "Desert engraving style with varied line weights and intentional hatching."
+          },
+          {
+            src: "assets/tattoo_molotov_bottle.jpg",
+            title: "E&J V.S. Molotov",
+            tag: "Single Session Custom",
+            desc: "High-contrast stipple and hatching study on forearm."
+          },
+          {
+            src: "assets/tattoo_sailor_cap.jpg",
+            title: "Sailor Cap (2-17-79)",
+            tag: "Memorial / Custom",
+            desc: "Single-session memorial piece with stipple shading and clean numerical lettering."
+          }
+        ]
+      },
+      {
+        id: "healed",
+        kicker: "Gallery 04 • 6 Images",
+        title: "Large-Scale, Stencil & Healed",
+        shortDesc: "Chest & sternum pieces from stencil through healed skin.",
+        desc: "Full anatomical placement, clavicle cover-up integration, single-session saturation, and 8-month healed results.",
+        cover: "assets/moose_healed.jpg",
+        items: [
+          {
+            src: "assets/moose_healed.jpg",
+            title: "Bull Moose Chest Piece (8 Months Healed)",
+            tag: "Healed • 8 Months",
+            desc: "Fully healed chest piece showing even tone retention and clavicle cover-up integration."
+          },
+          {
+            src: "assets/moose_fresh.jpg",
+            title: "Bull Moose Chest Piece (Fresh)",
+            tag: "Fresh Session",
+            desc: "Fresh linework and completed shading across antlers and chest musculature."
+          },
+          {
+            src: "assets/moose_stencil.jpg",
+            title: "Bull Moose Chest Piece (Stencil)",
+            tag: "Stencil Placement",
+            desc: "Anatomical chest stencil placement with small cover-up mapped on the right clavicle."
+          },
+          {
+            src: "assets/datura_finished.jpg",
+            title: "Datura & Crescent Moon (Completed)",
+            tag: "Single Session • 2.5 hrs",
+            desc: "Symmetrical sternum and clavicle placement with solid black saturation across sensitive tissue."
+          },
+          {
+            src: "assets/datura_detail.jpg",
+            title: "Datura & Crescent Moon (Detail)",
+            tag: "Close-Up Detail",
+            desc: "Fine botanical linework and stipple shading meeting solid black crescent fill."
+          },
+          {
+            src: "assets/datura_stencil.jpg",
+            title: "Datura & Crescent Moon (Stencil)",
+            tag: "Stencil & Outline",
+            desc: "Symmetrical placement and initial outline across collarbone and sternum."
+          }
+        ]
+      }
+    ];
+
+    const CASE_STUDIES = {
+      moose: [
+        {
+          src: "assets/moose_healed.jpg",
+          title: "Bull Moose Chest Piece — Healed (8 Months)",
+          caption: "<strong class='text-[#f3efe6]'>Fully healed at eight months:</strong> Even tone retention and stippled fur texture across the chest, integrating a small cover-up on the right clavicle."
+        },
+        {
+          src: "assets/moose_fresh.jpg",
+          title: "Bull Moose Chest Piece — Fresh",
+          caption: "<strong class='text-[#f3efe6]'>Fresh linework and shading:</strong> Completed in-session detailing across the antlers, muzzle, and chest musculature."
+        },
+        {
+          src: "assets/moose_stencil.jpg",
+          title: "Bull Moose Chest Piece — Stencil",
+          caption: "<strong class='text-[#f3efe6]'>Stencil placement:</strong> Anatomical alignment across the pectoral and clavicle line, mapping the cover-up on the right clavicle."
+        }
+      ],
+      datura: [
+        {
+          src: "assets/datura_finished.jpg",
+          title: "Datura & Crescent Moon — Completed",
+          caption: "<strong class='text-[#f3efe6]'>Completed piece:</strong> Symmetrical sternum and clavicle placement with solid black saturation and delicate stipple shading across sensitive tissue (single session, 2.5 hours)."
+        },
+        {
+          src: "assets/datura_detail.jpg",
+          title: "Datura & Crescent Moon — Detail",
+          caption: "<strong class='text-[#f3efe6]'>Close-up detail:</strong> Crisp botanical linework and stippled leaf shading meeting solid black crescent saturation."
+        },
+        {
+          src: "assets/datura_stencil.jpg",
+          title: "Datura & Crescent Moon — Stencil & Outline",
+          caption: "<strong class='text-[#f3efe6]'>Stencil &amp; initial outline:</strong> Symmetrical placement check along the collarbone and sternum."
+        }
+      ]
+    };
+
+    let activeGalleryId = GALLERIES[0].id;
+    let lightboxList = [];
+    let lightboxIndex = 0;
+
+    function renderCollections() {
+      const container = document.getElementById("gallery-collections");
+      container.innerHTML = GALLERIES.map(g => `
+        <button type="button" data-gallery-id="${g.id}" class="text-left group overflow-hidden rounded-lg border border-[#28282e] bg-[#131316] hover:border-[#c7a96b] transition-all flex flex-col">
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0b0c]">
+            <img src="${g.cover}" alt="${g.title}" class="h-full w-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0b0c] via-[#0b0b0c]/20 to-transparent"></div>
+            <span class="absolute bottom-2.5 left-3 rounded bg-[#0b0b0c]/90 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-[#c7a96b] border border-[#28282e]">
+              ${g.kicker}
+            </span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-xl font-semibold text-[#f3efe6] group-hover:text-[#c7a96b] transition-colors">
+                ${g.title}
+              </h3>
+              <p class="mt-1 text-xs leading-snug text-[#a39e93]">${g.shortDesc}</p>
+            </div>
+            <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-[#c7a96b]">
+              Open Gallery &rarr;
+            </div>
+          </div>
+        </button>
+      `).join("");
+
+      container.querySelectorAll("button[data-gallery-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          openGalleryPage(btn.getAttribute("data-gallery-id"));
+        });
+      });
+    }
+
+    function renderGalleryPage(galleryId) {
+      const gallery = GALLERIES.find(g => g.id === galleryId) || GALLERIES[0];
+      activeGalleryId = gallery.id;
+
+      document.getElementById("active-gallery-kicker").textContent = gallery.kicker;
+      document.getElementById("active-gallery-title").textContent = gallery.title;
+      document.getElementById("active-gallery-desc").textContent = gallery.desc;
+
+      const switcher = document.getElementById("gallery-switcher");
+      switcher.innerHTML = GALLERIES.map(g => {
+        const isCurrent = g.id === gallery.id;
+        return `
+          <button type="button" data-switch-id="${g.id}" class="rounded border px-3 py-1.5 text-xs font-medium transition-colors ${
+            isCurrent
+              ? "border-[#f3efe6] bg-[#f3efe6] text-[#0b0b0c]"
+              : "border-[#28282e] bg-[#0b0b0c] text-[#a39e93] hover:border-[#c7a96b] hover:text-[#f3efe6]"
+          }">
+            ${g.title}
+          </button>
+        `;
+      }).join("");
+
+      switcher.querySelectorAll("button[data-switch-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          openGalleryPage(btn.getAttribute("data-switch-id"));
+        });
+      });
+
+      const grid = document.getElementById("tattoo-grid");
+      grid.innerHTML = gallery.items.map((item, idx) => `
+        <article class="gallery-card group mb-5 break-inside-avoid cursor-pointer overflow-hidden rounded-lg border border-[#28282e] bg-[#131316]" data-idx="${idx}">
+          <div class="relative overflow-hidden bg-[#0b0b0c]">
+            <img src="${item.src}" alt="${item.title}" class="w-full h-auto max-h-[480px] object-contain mx-auto block" loading="lazy" />
+          </div>
+          <div class="p-4 border-t border-[#28282e]">
+            <h4 class="font-display text-xl font-semibold text-[#f3efe6] group-hover:text-[#c7a96b] transition-colors">${item.title}</h4>
+            <p class="mt-1 text-xs leading-relaxed text-[#a39e93]">${item.desc}</p>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("article").forEach(card => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.getAttribute("data-idx"));
+          lightboxList = gallery.items;
+          lightboxIndex = idx;
+          showLightbox();
+        });
+      });
+    }
+
+    function openGalleryPage(galleryId, updateUrl = true) {
+      renderGalleryPage(galleryId);
+      document.getElementById("home-view").classList.add("hidden");
+      document.getElementById("gallery-view").classList.remove("hidden");
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      if (updateUrl) {
+        try {
+          const targetHash = "#/gallery/" + galleryId;
+          if (window.location.hash !== targetHash) {
+            history.pushState({ galleryId }, "", targetHash);
+          }
+        } catch (e) {}
+      }
+    }
+
+    function closeGalleryPage(targetSectionId = "tattoos", updateUrl = true) {
+      document.getElementById("gallery-view").classList.add("hidden");
+      document.getElementById("home-view").classList.remove("hidden");
+      if (updateUrl) {
+        try {
+          history.pushState(null, "", targetSectionId ? "#" + targetSectionId : "#");
+        } catch (e) {}
+      }
+      if (targetSectionId) {
+        const el = document.getElementById(targetSectionId);
+        if (el) el.scrollIntoView({ behavior: "auto" });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function handleRoute() {
+      const h = window.location.hash || "";
+      if (h.startsWith("#/gallery/")) {
+        const gid = h.replace("#/gallery/", "");
+        openGalleryPage(gid, false);
+      } else {
+        document.getElementById("gallery-view").classList.add("hidden");
+        document.getElementById("home-view").classList.remove("hidden");
+        if (h && h.startsWith("#") && !h.startsWith("#/")) {
+          const el = document.getElementById(h.slice(1));
+          if (el) el.scrollIntoView({ behavior: "auto" });
+        }
+      }
+    }
+
+    window.addEventListener("hashchange", handleRoute);
+    window.addEventListener("popstate", handleRoute);
+
+    document.getElementById("back-to-home-btn").addEventListener("click", () => {
+      closeGalleryPage("tattoos");
+    });
+    document.getElementById("gallery-bottom-back").addEventListener("click", () => {
+      closeGalleryPage("tattoos");
+    });
+    document.getElementById("prev-gallery-btn").addEventListener("click", () => {
+      const idx = GALLERIES.findIndex(g => g.id === activeGalleryId);
+      const prev = GALLERIES[(idx - 1 + GALLERIES.length) % GALLERIES.length];
+      openGalleryPage(prev.id);
+    });
+    document.getElementById("next-gallery-btn").addEventListener("click", () => {
+      const idx = GALLERIES.findIndex(g => g.id === activeGalleryId);
+      const next = GALLERIES[(idx + 1) % GALLERIES.length];
+      openGalleryPage(next.id);
+    });
+
+    // Ensure top nav links return to home-view when on a gallery page
+    document.querySelectorAll('header nav a[href^="#"], #mobile-menu a[href^="#"]').forEach(link => {
+      link.addEventListener("click", (e) => {
+        const targetId = link.getAttribute("href").slice(1);
+        if (!document.getElementById("gallery-view").classList.contains("hidden")) {
+          e.preventDefault();
+          closeGalleryPage(targetId);
+        }
+      });
+    });
+
+    document.getElementById("open-gallery-slideshow").addEventListener("click", () => {
+      const gallery = GALLERIES.find(g => g.id === activeGalleryId) || GALLERIES[0];
+      lightboxList = gallery.items;
+      lightboxIndex = 0;
+      showLightbox();
+    });
+
+    function showLightbox() {
+      const item = lightboxList[lightboxIndex];
+      if (!item) return;
+      document.getElementById("lightbox-img").src = item.src;
+      document.getElementById("lightbox-img").alt = item.title;
+      document.getElementById("lightbox-title").textContent = item.title;
+      document.getElementById("lightbox-desc").textContent = item.desc;
+      const showNav = lightboxList.length > 1;
+      document.getElementById("lightbox-prev").style.display = showNav ? "" : "none";
+      document.getElementById("lightbox-next").style.display = showNav ? "" : "none";
+      const lb = document.getElementById("lightbox");
+      lb.classList.remove("hidden");
+      lb.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function openSingleLightbox(src, title, desc) {
+      lightboxList = [{ src, title, desc }];
+      lightboxIndex = 0;
+      showLightbox();
+    }
+
+    function openCaseLightbox(caseKey) {
+      const stages = CASE_STUDIES[caseKey];
+      lightboxList = stages.map(s => ({
+        src: s.src,
+        title: s.title,
+        desc: s.caption.replace(/<[^>]+>/g, "")
+      }));
+      const activeBtn = document.querySelector(`[data-case="${caseKey}"] .stage-btn.active`);
+      lightboxIndex = activeBtn ? Number(activeBtn.getAttribute("data-stage")) : 0;
+      showLightbox();
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById("lightbox");
+      lb.classList.add("hidden");
+      lb.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    // Case study stage switchers
+    document.querySelectorAll("[data-case]").forEach(group => {
+      const caseKey = group.getAttribute("data-case");
+      group.querySelectorAll(".stage-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          group.querySelectorAll(".stage-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const stage = CASE_STUDIES[caseKey][Number(btn.getAttribute("data-stage"))];
+          document.getElementById(`${caseKey}-img`).src = stage.src;
+          document.getElementById(`${caseKey}-caption`).innerHTML = stage.caption;
+        });
+      });
+    });
+
+    // Lightbox controls
+    document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+    document.getElementById("lightbox").addEventListener("click", (e) => {
+      if (e.target.id === "lightbox") closeLightbox();
+    });
+    document.getElementById("lightbox-prev").addEventListener("click", () => {
+      lightboxIndex = (lightboxIndex - 1 + lightboxList.length) % lightboxList.length;
+      showLightbox();
+    });
+    document.getElementById("lightbox-next").addEventListener("click", () => {
+      lightboxIndex = (lightboxIndex + 1) % lightboxList.length;
+      showLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      const lb = document.getElementById("lightbox");
+      if (lb.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft" && lightboxList.length > 1) {
+        lightboxIndex = (lightboxIndex - 1 + lightboxList.length) % lightboxList.length;
+        showLightbox();
+      }
+      if (e.key === "ArrowRight" && lightboxList.length > 1) {
+        lightboxIndex = (lightboxIndex + 1) % lightboxList.length;
+        showLightbox();
+      }
+    });
+
+    // Mobile nav toggle
+    const mobileBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-nav-link").forEach(link => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // Copy email button
+    document.getElementById("copy-email-btn").addEventListener("click", () => {
+      const email = "c.geddis@outlook.com";
+      const showToast = () => {
+        const t = document.getElementById("copy-toast");
+        t.classList.remove("hidden");
+        setTimeout(() => t.classList.add("hidden"), 2500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(showToast).catch(() => {
+          fallbackCopy(email);
+          showToast();
+        });
+      } else {
+        fallbackCopy(email);
+        showToast();
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // Initial render
+    renderCollections();
+    handleRoute();
+  </script>
+</body>
+</html>
