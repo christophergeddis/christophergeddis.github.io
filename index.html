@@ -26,8 +26,12 @@ main{padding:0 5vw 60px;max-width:1200px;margin:auto}h1{font-weight:400;font-siz
 /* Crop the paper outside each card's black edge in all three views. */
 .arcana{position:relative;overflow:hidden;aspect-ratio:2/3;background:#000;max-width:100%}
 .sr .arcana{display:inline-block;width:calc(100% * 2 / 3)}
-figure .arcana{width:200px}
-@media(max-width:640px){figure .arcana{width:100%}}
+.g.arcana-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,200px));
+  justify-content:center;align-items:start;gap:24px clamp(14px,4vw,28px)
+}
+.arcana-grid figure{min-width:0;margin:0}
+figure .arcana{width:100%}
 #lb .z:has(.arcana){border:0}
 #lb .z .arcana{width:min(444px,calc(74vh * 2 / 3))}
 .sr .arcana img,.g figure .arcana img,#lb .z .arcana img{
@@ -60,7 +64,7 @@ function collectionNav(s){
     <a href="#${next.id}" rel="next" aria-label="Next collection, ${next.title}">Next →</a>
   </nav>`;
 }
-function series(s){return `<h1>${s.title}</h1><div class=y>${s.y}</div>${s.st?`<p>${s.st}</p>`:''}<p class=enlarge-hint>Click thumbnail to enlarge</p>${s.id=='post-mortem'?hang():`<div class=g>${(s.id=='selected-drawings'?[s.works.slice(0,2),s.works.slice(2,3),s.works.slice(3)].map((row,j)=>`<div class="selected-row">${row.map(w=>tile(w,s.works.indexOf(w))).join('')}</div>`).join(''):s.works.map(tile).join(''))}</div>`}${collectionNav(s)}`}
+function series(s){return `<h1>${s.title}</h1><div class=y>${s.y}</div>${s.st?`<p>${s.st}</p>`:''}<p class=enlarge-hint>Click thumbnail to enlarge</p>${s.id=='post-mortem'?hang():`<div class="${s.id==='reversal-of-self'?'g arcana-grid':'g'}">${(s.id=='selected-drawings'?[s.works.slice(0,2),s.works.slice(2,3),s.works.slice(3)].map((row,j)=>`<div class="selected-row">${row.map(w=>tile(w,s.works.indexOf(w))).join('')}</div>`).join(''):s.works.map(tile).join(''))}</div>`}${collectionNav(s)}`}
 let tm;function hero(){const ss=[...document.querySelectorAll('.sl')],ds=[...document.querySelectorAll('.hd button')],c=document.querySelector('.hc'),st=document.querySelector('.hs');let k=0;
 const show=n=>{k=(n+ss.length)%ss.length;ss.forEach((e,i)=>e.classList.toggle('on',i==k));ds.forEach((e,i)=>e.classList.toggle('on',i==k));c.textContent=ss[k].dataset.c};
 const start=()=>{clearInterval(tm);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tm=setInterval(()=>show(k+1),5000)};
