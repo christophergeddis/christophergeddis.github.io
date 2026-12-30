@@ -26,15 +26,11 @@ main{padding:0 5vw 60px;max-width:1200px;margin:auto}h1{font-weight:400;font-siz
 /* Crop the paper outside each card's black edge in all three views. */
 .arcana{position:relative;overflow:hidden;aspect-ratio:2/3;background:#000;max-width:100%}
 .sr .arcana{display:inline-block;width:calc(100% * 2 / 3)}
-.g.arcana-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,200px));
-  justify-content:center;align-items:start;gap:24px clamp(14px,4vw,28px)
-}
-.arcana-grid figure{min-width:0;margin:0}
-figure .arcana{width:100%}
+.arcana-grid{max-width:628px;margin-inline:auto}
+.arcana-grid figure{width:calc((100% - 28px)/2);min-width:0;text-align:center;line-height:0}
 #lb .z:has(.arcana){border:0}
 #lb .z .arcana{width:min(444px,calc(74vh * 2 / 3))}
-.sr .arcana img,.g figure .arcana img,#lb .z .arcana img{
+.sr .arcana img,#lb .z .arcana img{
   position:absolute;left:calc(-100% * 29 / 444);top:calc(-100% * 29 / 666);
   width:calc(100% * 503 / 444);height:auto;aspect-ratio:auto;max-width:none;max-height:none;border:0
 }
@@ -45,16 +41,17 @@ const S=id=>D.series.find(s=>s.id==id);let cur=null,alt=false;
 const cap=w=>`<i>${w.t}</i>, ${w.y}<br>${w.m}${w.s?`<br>${w.s} in`:''}${w.fr?`<br><small>Frame: ${w.fr} in</small>`:''}`;
 function hang(){const P=S('post-mortem').works,T=55.5,H=46,b=(w,x,y,a,c,i)=>`<div class=fr data-i="${i}" style="left:${x/T*100}%;top:${y/H*100}%;width:${a/T*100}%;height:${c/H*100}%"><img src="${I(w,'-t')}" alt="${w.t}"></div>`;
 return `<div class=hang>${b(P[3],16.5,0,22.5,14.5,3)}${b(P[1],0,21,14.5,22.5,1)}${b(P[0],18.5,18.5,18.5,27.5,0)}${b(P[2],41,21,14.5,22.5,2)}</div>`}
+const isCard=w=>/^ros\d+$/.test(w.img);
 function artwork(w,k='',label=w.t){
   const img=`<img ${k&&label?'loading=lazy ':''}src="${I(w,k)}" alt="${label}">`;
-  return /^ros\d+$/.test(w.img)?`<div class=arcana>${img}</div>`:img;
+  return isCard(w)?`<div class=arcana>${img}</div>`:img;
 }
 const views={
 '':()=>{return `<div class=hs>${D.hero.map(h=>`<a class=sl href="#${h.s}" data-c="${h.t} · ${S(h.s).title}"><img src="${P(`${h.img}.jpg`)}" alt="${h.t}"></a>`).join('')}</div><div class=hd>${D.hero.map((h,i)=>`<button aria-label="Image ${i+1}"></button>`).join('')}</div><p class=hc></p><p id=collections class=collection-hint>Click Thumbnails to View Collections</p><div class=sr>${D.series.map(s=>`<a href="#${s.id}">${artwork(s.works.find(w=>w.img===s.cover)||s.works[0],'-t','')}<span>${s.title}</span><small>${s.y}</small></a>`).join('')}</div>`},
 exhibitions:()=>`<h1>Exhibitions</h1>${D.ex.map(e=>`<div class=ex>${e.img?`<img src="${P(`${e.img}-t.jpg`)}" alt="${e.t}">`:''}<div><b>${e.t}</b>, ${e.p}<br>${e.d}<br><small>${e.n}</small></div></div>`).join('')}`,
 about:()=>`<h1>About</h1><p>${D.ab}</p><p>Born 1985, Newark, Delaware. Lives and works in Dudleyville, Arizona.</p><p><b>Education</b><br>Cab Calloway School of the Arts, Class of 2003. Focus: sculpture and illustration.</p><p><small>CV download is available in the deployed site.</small></p>`,
 contact:()=>`<h1>Contact</h1><p>Contact me about prices, commissions, exhibitions, or curatorial projects.</p><p><a href="mailto:c.geddis@outlook.com">c.geddis@outlook.com</a><br>Instagram <a class=ig href="https://instagram.com/mourning_ink_">@mourning_ink_</a></p>`};
-const tile=(w,i)=>`<figure data-i="${i}">${artwork(w,'-t')}<figcaption>${w.t}</figcaption></figure>`;
+const tile=(w,i)=>`<figure data-i="${i}">${artwork(w,'-t')}${isCard(w)?'':`<figcaption>${w.t}</figcaption>`}</figure>`;
 function collectionNav(s){
   const list=D.series, i=list.indexOf(s), n=list.length;
   const prev=list[(i+n-1)%n], next=list[(i+1)%n];
@@ -64,7 +61,7 @@ function collectionNav(s){
     <a href="#${next.id}" rel="next" aria-label="Next collection, ${next.title}">Next →</a>
   </nav>`;
 }
-function series(s){return `<h1>${s.title}</h1><div class=y>${s.y}</div>${s.st?`<p>${s.st}</p>`:''}<p class=enlarge-hint>Click thumbnail to enlarge</p>${s.id=='post-mortem'?hang():`<div class="${s.id==='reversal-of-self'?'g arcana-grid':'g'}">${(s.id=='selected-drawings'?[s.works.slice(0,2),s.works.slice(2,3),s.works.slice(3)].map((row,j)=>`<div class="selected-row">${row.map(w=>tile(w,s.works.indexOf(w))).join('')}</div>`).join(''):s.works.map(tile).join(''))}</div>`}${collectionNav(s)}`}
+function series(s){return `<h1>${s.title}</h1><div class=y>${s.y}</div>${s.st?`<p>${s.st}</p>`:''}<p class=enlarge-hint>Click thumbnail to enlarge</p>${s.id=='post-mortem'?hang():`<div class="${s.id==='reversal-of-self'?'sr arcana-grid':'g'}">${(s.id=='selected-drawings'?[s.works.slice(0,2),s.works.slice(2,3),s.works.slice(3)].map((row,j)=>`<div class="selected-row">${row.map(w=>tile(w,s.works.indexOf(w))).join('')}</div>`).join(''):s.works.map(tile).join(''))}</div>`}${collectionNav(s)}`}
 let tm;function hero(){const ss=[...document.querySelectorAll('.sl')],ds=[...document.querySelectorAll('.hd button')],c=document.querySelector('.hc'),st=document.querySelector('.hs');let k=0;
 const show=n=>{k=(n+ss.length)%ss.length;ss.forEach((e,i)=>e.classList.toggle('on',i==k));ds.forEach((e,i)=>e.classList.toggle('on',i==k));c.textContent=ss[k].dataset.c};
 const start=()=>{clearInterval(tm);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tm=setInterval(()=>show(k+1),5000)};
